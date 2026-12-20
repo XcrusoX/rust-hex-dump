@@ -1,20 +1,26 @@
-# Rust Hex Dump
+# rust-hex-dump
 
-A bare-metal, zero-dependency hex dump utility written in Rust.
+Zero-dependency hex and ASCII dump utility written in Rust.
 
-This tool reads binary data from either a specified file or directly from standard input (`stdin`) via piped commands, outputting the canonical 16-byte formatted hex view alongside its ASCII representation.
+## Usage
 
-## Features
-
-* **Zero Dependencies:** Relies purely on the Rust standard library.
-* **Dynamic Input:** Uses dynamic dispatch (`Box<dyn Read>`) to seamlessly handle direct file reads or piped `stdin` streams.
-* **Standard Formatting:** 16-byte chunks, 8-digit hex offsets, mid-line spacing for readability, and safe ASCII substitution for non-printable control characters.
-
-## Compilation
-
-Build the binary with release optimizations:
+Reads from a file path or `stdin`:
 
 ```bash
+cargo test
+cargo run --release -- Cargo.toml
+printf "MAGI-01\n" | cargo run --release
+```
+
+## Build
+
+```bash
+git clone https://github.com/XcrusoX/rust-hex-dump.git
+cd rust-hex-dump
 cargo build --release
+```
 
+## Behavior
 
+- Reads 16-byte lines (handling short pipe/stdin reads cleanly until EOF).
+- Outputs 8-digit hex offsets, two 8-byte hex columns, and printable ASCII (substituting `.` for non-printable bytes).
